@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  name         String
+  role         String   @default("admin")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("users")
+}
+
+model RetentionPolicy {
+  id                String   @id @default(uuid())
+  name              String
+  description       String
+  category          String
+  retentionYears    Int      @map("retention_years")
+  legalHoldRequired Boolean  @default(false) @map("legal_hold_required")
+  applicableTypes   String[] @map("applicable_types")
+  archiveRule       String   @map("archive_rule")
+  deleteRule        String   @map("delete_rule")
+  createdAt         DateTime @default(now()) @map("created_at")
+  records           Record[]
+
+  @@map("retention_policies")
+}
+
+model Record {
+  id              String    @id @default(uuid())
+  recordId        String    @unique @map("record_id")
+  name            String
+  fileType        String    @map("file_type")
+  recordType      String    @map("record_type")
+  department      String
+  owner           String
+  sensitivity     String    @default("Internal")
+  policyId        String?   @map("policy_id")
+  policy          RetentionPolicy? @relation(fields: [policyId], references: [id])
+  createdDate     DateTime  @map("created_date")
+  lastAccessed    DateTime  @map("last_accessed")
+  expiryDate      DateTime? @map("expiry_date")
+  legalHold       Boolean   @default(false) @map("legal_hold")
+  legalHoldReason String?   @map("legal_hold_reason")
+  status          String    @default("Active")
+  riskLevel       String    @default("Low") @map("risk_level")
+  tags            String[]  @default([])
+  sourceSystem    String    @default("ECM") @map("source_system")
+  region          String    @default("US")
+  fileSize        String    @default("0 KB") @map("file_size")
+  language        String    @default("English")
+  metadata        Json?
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  recommendations AiRecommendation[]
+  auditLogs       AuditLog[]
+
+  @@map("records")
+}
+
+model AiRecommendation {
+  id               String   @id @default(uuid())
+  recordId         String   @map("record_id")
+  record           Record   @relation(fields: [recordId], references: [id])
+  suggestedAction  String   @map("suggested_action")
+  confidenceScore  Int      @map("confidence_score")
+  riskScore        Int      @map("risk_score")
+  riskLevel        String   @map("risk_level")
+  explanation      Json
+  policyMismatches Json?    @map("policy_mismatches")
+  reviewed         Boolean  @default(false)
+  reviewedBy       String?  @map("reviewed_by")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  @@map("ai_recommendations")
+}
+
+model AuditLog {
+  id            String   @id @default(uuid())
+  recordId      String   @map("record_id")
+  record        Record   @relation(fields: [recordId], references: [id])
+  action        String
+  performedBy   String   @map("performed_by")
+  previousState String?  @map("previous_state")
+  newState      String?  @map("new_state")
+  notes         String?
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@map("audit_logs")
+}
+
+model LegalHold {
+  id                String   @id @default(uuid())
+  holdName          String   @map("hold_name")
+  matterDescription String   @map("matter_description")
+  status            String   @default("Active")
+  startDate         DateTime @map("start_date")
+  endDate           DateTime? @map("end_date")
+  affectedRecordIds Json     @map("affected_record_ids")
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  @@map("legal_holds")
+}
+
+model ComplianceStats {
+  id                   String   @id @default(uuid())
+  totalRecords         Int      @map("total_records")
+  complianceScore      Int      @map("compliance_score")
+  highRiskCount        Int      @map("high_risk_count")
+  legalHoldCount       Int      @map("legal_hold_count")
+  archiveCandidates    Int      @map("archive_candidates")
+  deleteCandidates     Int      @map("delete_candidates")
+  lowRiskCount         Int      @map("low_risk_count")
+  mediumRiskCount      Int      @map("medium_risk_count")
+  criticalRiskCount    Int      @map("critical_risk_count")
+  policyMismatchCount  Int      @map("policy_mismatch_count")
+  missingMetadataCount Int      @map("missing_metadata_count")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  @@map("compliance_stats")
+}
