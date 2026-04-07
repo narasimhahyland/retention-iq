@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RetentionIQ - Bulk Action Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f4f6",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#79849a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface-tint": "#545f73",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "primary-fixed-dim": "#bcc7de",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-surface-variant": "#45464d",
+                        "on-background": "#191c1e",
+                        "secondary": "#505f76",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#bcc7de",
+                        "on-tertiary-fixed": "#271901",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "secondary-fixed": "#d3e4fe",
+                        "secondary-container": "#d0e1fb",
+                        "primary-container": "#111c2d",
+                        "surface-variant": "#e0e3e5",
+                        "outline-variant": "#c6c6cd",
+                        "surface-dim": "#d8dadc",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#54647a",
+                        "on-primary-fixed": "#111c2d",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "tertiary-container": "#271901",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "primary": "#000000",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-surface": "#191c1e",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "tertiary": "#000000",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#98805d",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "background": "#f7f9fb",
+                        "outline": "#76777d",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#d8e3fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .brand-font { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-900 flex flex-col p-4 space-y-2 z-10">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">inventory_2</span>
+</div>
+<div>
+<div class="text-lg font-black text-slate-950 dark:text-white leading-none">RetentionIQ</div>
+<div class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Enterprise Records</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-transform active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-slate-200 dark:bg-slate-800 text-slate-950 dark:text-white rounded-lg transition-transform active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-xl">inventory_2</span>
+<span class="text-sm font-medium">Records Workbench</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-transform active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-xl">report_problem</span>
+<span class="text-sm font-medium">Exceptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-transform active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-xl">policy</span>
+<span class="text-sm font-medium">Policy Explorer</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-transform active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-xl">smart_toy</span>
+<span class="text-sm font-medium">AI Assistant</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl">help</span>
+<span class="text-sm font-medium">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl">logout</span>
+<span class="text-sm font-medium">Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-8 min-h-screen">
+<header class="flex justify-between items-center mb-8">
+<h1 class="text-2xl font-bold tracking-tight text-slate-900">Records Workbench</h1>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined p-2 text-slate-500">notifications</span>
+<div class="w-10 h-10 rounded-full bg-surface-container-high"></div>
+</div>
+</header>
+<!-- Background Content Placeholder -->
+<div class="grid grid-cols-1 gap-6 opacity-40 select-none pointer-events-none">
+<div class="h-64 bg-surface-container-lowest rounded-xl"></div>
+<div class="h-96 bg-surface-container-lowest rounded-xl"></div>
+</div>
+</main>
+<!-- Full Screen Modal Overlay -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-on-surface/20 backdrop-blur-md">
+<div class="w-full max-w-6xl bg-surface-container-lowest rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
+<!-- Modal Header -->
+<div class="px-8 py-6 flex justify-between items-start bg-surface-container-low border-b border-outline-variant/10">
+<div>
+<h2 class="text-2xl font-bold text-slate-950 font-headline leading-tight">Review Bulk Action</h2>
+<p class="text-sm text-secondary font-medium mt-1">Confirm selected records before applying archive, delete, hold, or review actions.</p>
+</div>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="flex-1 overflow-y-auto p-8">
+<div class="grid grid-cols-12 gap-8">
+<!-- Left Column: Summary & Table -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<!-- Summary Section -->
+<section>
+<h3 class="text-xs font-bold uppercase tracking-widest text-secondary mb-4">Action Summary</h3>
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-surface-container-low p-5 rounded-xl border-l-4 border-primary">
+<div class="text-2xl font-black font-headline">124</div>
+<div class="text-[10px] font-bold text-secondary uppercase mt-1">Selected Records</div>
+</div>
+<div class="bg-surface-container-low p-5 rounded-xl">
+<div class="text-2xl font-black font-headline text-on-surface">Archive</div>
+<div class="text-[10px] font-bold text-secondary uppercase mt-1">Intended Action</div>
+</div>
+<div class="bg-surface-container-low p-5 rounded-xl">
+<div class="text-2xl font-black font-headline text-on-surface">4</div>
+<div class="text-[10px] font-bold text-secondary uppercase mt-1">Departments Impacted</div>
+</div>
+</div>
+</section>
+<!-- Selected Records Table -->
+<section>
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-xs font-bold uppercase tracking-widest text-secondary">Record Details</h3>
+<button class="text-xs font-bold text-primary hover:underline">Download Report</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 overflow-hidden">
+<table class="w-full text-left">
+<thead class="bg-surface-container-high">
+<tr>
+<th class="px-4 py-3 text-[10px] font-bold uppercase text-secondary">Record Name</th>
+<th class="px-4 py-3 text-[10px] font-bold uppercase text-secondary">Type</th>
+<th class="px-4 py-3 text-[10px] font-bold uppercase text-secondary">Risk</th>
+<th class="px-4 py-3 text-[10px] font-bold uppercase text-secondary">Legal Hold</th>
+<th class="px-4 py-3 text-[10px] font-bold uppercase text-secondary">AI Confidence</th>
+<th class="px-4 py-3 text-[10px] font-bold uppercase text-secondary">Recommended</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-4 py-4">
+<div class="text-sm font-medium font-body">Global Logistics Q3</div>
+<div class="text-[10px] text-slate-400">#RX-9012</div>
+</td>
+<td class="px-4 py-4 text-xs text-secondary">Financial</td>
+<td class="px-4 py-4">
+<span class="px-2 py-1 bg-surface-container-highest text-[10px] font-bold rounded text-secondary">LOW</span>
+</td>
+<td class="px-4 py-4 text-xs text-secondary">No</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-1.5">
+<div class="w-8 h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-[98%] h-full bg-emerald-500"></div>
+</div>
+<span class="text-[10px] font-bold text-emerald-600">98%</span>
+</div>
+</td>
+<td class="px-4 py-4 text-[10px] font-bold text-primary">Archive</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-4 py-4">
+<div class="text-sm font-medium font-body">Medical Group Audit</div>
+<div class="text-[10px] text-slate-400">#RX-9441</div>
+</td>
+<td class="px-4 py-4 text-xs text-secondary">Compliance</td>
+<td class="px-4 py-4">
+<span class="px-2 py-1 bg-error-container text-[10px] font-bold rounded text-on-error-container">HIGH</span>
+</td>
+<td class="px-4 py-4 text-xs text-error font-bold">Yes</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-1.5">
+<div class="w-8 h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-[62%] h-full bg-amber-500"></div>
+</div>
+<span class="text-[10px] font-bold text-amber-600">62%</span>
+</div>
+</td>
+<td class="px-4 py-4 text-[10px] font-bold text-on-tertiary-container">Manual Review</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-4 py-4">
+<div class="text-sm font-medium font-body">Stellar Energy Partner</div>
+<div class="text-[10px] text-slate-400">#RX-9562</div>
+</td>
+<td class="px-4 py-4 text-xs text-secondary">Legal</td>
+<td class="px-4 py-4">
+<span class="px-2 py-1 bg-surface-container-highest text-[10px] font-bold rounded text-secondary">MEDIUM</span>
+</td>
+<td class="px-4 py-4 text-xs text-secondary">No</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-1.5">
+<div class="w-8 h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-[85%] h-full bg-emerald-500"></div>
+</div>
+<span class="text-[10px] font-bold text-emerald-600">85%</span>
+</div>
+</td>
+<td class="px-4 py-4 text-[10px] font-bold text-primary">Archive</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Right Column: AI Risk & Warnings -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- AI Risk Summary -->
+<div class="p-6 bg-surface-container-low rounded-xl border border-outline-variant/10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-lg">psychology</span>
+<h4 class="text-xs font-bold uppercase tracking-widest text-secondary">AI Risk Summary</h4>
+</div>
+<p class="text-sm text-on-surface leading-relaxed mb-6">
+                                RetentionIQ AI has scanned all 124 records against current policy frameworks.
+                            </p>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-xs font-bold mb-1.5">
+<span>High Risk</span>
+<span>7 records</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full">
+<div class="h-full bg-error rounded-full" style="width: 6%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold mb-1.5">
+<span>Medium Risk</span>
+<span>14 records</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full">
+<div class="h-full bg-amber-500 rounded-full" style="width: 11%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold mb-1.5">
+<span>Low Risk</span>
+<span>103 records</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full">
+<div class="h-full bg-emerald-500 rounded-full" style="width: 83%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Warning Box -->
+<div class="p-6 bg-error-container/20 rounded-xl border-l-4 border-error">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<h4 class="text-sm font-bold text-on-error-container">Critical Warnings</h4>
+<p class="text-xs text-on-error-container/80 mt-1 font-bold">
+                                        3 records have incomplete metadata.
+                                    </p>
+<p class="text-[11px] text-on-error-container/70 mt-2 leading-relaxed">
+                                        Legal holds or medium risk flags detected in batch. Archiving may violate retention policy 4.2-A.
+                                    </p>
+</div>
+</div>
+</div>
+<!-- Impact List (Simplified from source to make room) -->
+<div class="p-6 bg-surface-container-lowest border border-outline-variant/10 rounded-xl">
+<h4 class="text-xs font-bold uppercase tracking-widest text-secondary mb-3">System Impact</h4>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-xs">
+<span class="material-symbols-outlined text-slate-400 text-sm">history</span>
+<span class="font-medium">Permanent Audit Log entry</span>
+</li>
+<li class="flex items-center gap-3 text-xs">
+<span class="material-symbols-outlined text-slate-400 text-sm">lock</span>
+<span class="font-medium">Move to Immutable Storage</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="px-8 py-6 bg-surface-container-low flex flex-col md:flex-row justify-between items-center gap-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-2">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" id="confirm-check" type="checkbox"/>
+<label class="text-xs font-medium text-secondary" for="confirm-check">I confirm this batch meets organizational compliance standards.</label>
+</div>
+<div class="flex gap-3 w-full md:w-auto">
+<button class="px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-surface-container-high rounded-md transition-colors border border-outline-variant/30">
+                        Cancel
+                    </button>
+<button class="px-4 py-2.5 text-xs font-bold text-primary hover:bg-surface-container-high rounded-md transition-colors border border-primary/30">
+                        Send for Review Instead
+                    </button>
+<button class="px-8 py-2.5 text-xs font-bold bg-primary text-white hover:bg-slate-800 rounded-md transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                        Confirm Action
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative Bottom Corner Info -->
+<div class="fixed bottom-4 right-4 z-0 pointer-events-none opacity-20">
+<div class="text-[120px] font-black font-headline leading-none -mb-4 uppercase tracking-tighter">Review</div>
+<div class="text-right text-xs font-bold tracking-[0.5em] text-secondary">VERIFICATION PROTOCOL V.2.04</div>
+</div>
+</body></html>

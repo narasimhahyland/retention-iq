@@ -30,6 +30,7 @@ import { HeaderComponent } from '../header/header.component';
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      margin-left: 256px;
     }
     .content-area {
       flex: 1;

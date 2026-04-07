@@ -52,8 +52,10 @@ export class ApiService {
   }
 
   // Compliance
-  getDashboard(): Observable<DashboardData> {
-    return this.http.get<DashboardData>(`${this.baseUrl}/compliance/dashboard`);
+  getDashboard(params?: Record<string, string>): Observable<DashboardData> {
+    let httpParams = new HttpParams();
+    if (params) Object.entries(params).forEach(([k, v]) => { if (v) httpParams = httpParams.set(k, v); });
+    return this.http.get<DashboardData>(`${this.baseUrl}/compliance/dashboard`, { params: httpParams });
   }
 
   getExceptions(params?: Record<string, string>): Observable<ExceptionData> {
@@ -63,7 +65,7 @@ export class ApiService {
   }
 
   runScan(recordIds?: string[]): Observable<any> {
-    return this.http.post(`${this.baseUrl}/compliance/scan`, { recordIds });
+    return this.http.post(`${this.baseUrl}/ai/scan`, { recordIds });
   }
 
   // AI
@@ -79,8 +81,12 @@ export class ApiService {
     return this.http.get<{ insights: AiInsight[] }>(`${this.baseUrl}/ai/insights`);
   }
 
-  classifyFile(fileName: string): Observable<ClassificationResult> {
-    return this.http.post<ClassificationResult>(`${this.baseUrl}/ai/classify`, { fileName });
+  classifyFile(fileName: string, fileContent?: string): Observable<ClassificationResult> {
+    return this.http.post<ClassificationResult>(`${this.baseUrl}/ai/classify`, { fileName, fileContent });
+  }
+
+  aiSearch(query: string): Observable<any> {
+    return this.http.post(`${this.baseUrl}/ai/search`, { query });
   }
 
   // Audit

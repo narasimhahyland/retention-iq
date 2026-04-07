@@ -36,6 +36,7 @@ policiesRouter.get('/:id', async (req: Request, res: Response) => {
       include: {
         records: {
           take: 50,
+          orderBy: { updatedAt: 'desc' },
           include: { recommendations: { take: 1, orderBy: { createdAt: 'desc' } } },
         },
       },
@@ -46,18 +47,43 @@ policiesRouter.get('/:id', async (req: Request, res: Response) => {
       return;
     }
 
-    const totalRecords = await prisma.record.count({ where: { policyId: policy.id } });
-    const strongMatch = await prisma.record.count({
-      where: { policyId: policy.id, recommendations: { some: { confidenceScore: { gte: 80 } } } },
-    });
-    const needsReview = await prisma.record.count({
-      where: { policyId: policy.id, recommendations: { some: { confidenceScore: { lt: 80 } } } },
-    });
-    const missingMeta = await prisma.record.count({
-      where: { policyId: policy.id, metadata: { equals: null } },
+    const [totalRecords, strongMatch, needsReview, missingMeta, mismatchCount] = await Promise.all([
+      prisma.record.count({ where: { policyId: policy.id } }),
+      prisma.record.count({
+        where: { policyId: policy.id, recommendations: { some: { confidenceScore: { gte: 80 } } } },
+      }),
+      prisma.record.count({
+        where: { policyId: policy.id, recommendations: { some: { confidenceScore: { lt: 80 } } } },
+      }),
+      prisma.record.count({
+        where: { policyId: policy.id, metadata: { equals: null } },
+      }),
+      prisma.record.count({
+        where: { policyId: policy.id, recommendations: { some: { policyMismatches: { not: { equals: null } } } } },
+      }),
+    ]);
+
+    const flaggedRecords = await prisma.record.findMany({
+      where: {
+        policyId: policy.id,
+        OR: [
+          { recommendations: { some: { policyMismatches: { not: { equals: null } } } } },
+          { recommendations: { some: { confidenceScore: { lt: 80 } } } },
+          { metadata: { equals: null } },
+        ],
+      },
+      take: 50,
+      orderBy: { updatedAt: 'desc' },
+      include: { recommendations: { take: 1, orderBy: { createdAt: 'desc' } } },
     });
 
-    res.json({ ...policy, stats: { totalRecords, strongMatch, needsReview, missingMetadata: missingMeta } });
+    res.json({
+      ...policy,
+      recordCount: totalRecords,
+      mismatchCount,
+      stats: { totalRecords, strongMatch, needsReview, missingMetadata: missingMeta },
+      flaggedRecords,
+    });
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch policy' });
   }

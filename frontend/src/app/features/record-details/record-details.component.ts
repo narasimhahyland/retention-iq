@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter, OnInit, OnChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
 import { RiskBadgeComponent } from '../../shared/components/risk-badge/risk-badge.component';
 import { StatusPillComponent } from '../../shared/components/status-pill/status-pill.component';
 import { ApiService } from '../../core/services/api.service';
@@ -10,8 +11,22 @@ import { RecordItem, AiRecommendation, AuditLog } from '../../core/models/interf
   standalone: true,
   imports: [CommonModule, RiskBadgeComponent, StatusPillComponent],
   template: `
-    <div class="drawer-overlay" (click)="close.emit()"></div>
-    <div class="drawer-panel">
+    @if (loading) {
+      <div class="loading-state">
+        <span class="material-symbols-outlined spin">progress_activity</span>
+        <p>Loading record details...</p>
+      </div>
+    } @else if (!record) {
+      <div class="error-state">
+        <span class="material-symbols-outlined">error</span>
+        <p>Record not found</p>
+        <button class="action-btn primary" (click)="goBack()">Go Back</button>
+      </div>
+    } @else {
+    @if (!isStandalone) {
+      <div class="drawer-overlay" (click)="goBack()"></div>
+    }
+    <div class="drawer-panel" [class.standalone]="isStandalone">
       <!-- Header -->
       <div class="drawer-header">
         <div class="drawer-title-area">
@@ -24,7 +39,7 @@ import { RecordItem, AiRecommendation, AuditLog } from '../../core/models/interf
             }
           </div>
         </div>
-        <button class="close-btn" (click)="close.emit()">
+        <button class="close-btn" (click)="goBack()">
           <span class="material-symbols-outlined">close</span>
         </button>
       </div>
@@ -174,10 +189,22 @@ import { RecordItem, AiRecommendation, AuditLog } from '../../core/models/interf
         }
       </div>
     </div>
+    }
   `,
   styles: [`
+    :host { display: block; height: 100%; }
+    .loading-state, .error-state {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100%; color: #64748b; font-family: 'Inter', sans-serif;
+      .material-symbols-outlined { font-size: 48px; margin-bottom: 12px; }
+      p { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+    }
+    .spin { animation: rotate 1s linear infinite; }
+    @keyframes rotate { 100% { transform: rotate(360deg); } }
+
     .drawer-overlay { position: fixed; inset: 0; background: rgba(25, 28, 30, 0.2); z-index: 100; backdrop-filter: blur(2px); }
     .drawer-panel { position: fixed; top: 0; right: 0; width: 520px; height: 100vh; background: rgba(255,255,255,0.92); backdrop-filter: blur(20px); z-index: 101; box-shadow: var(--shadow-drawer); display: flex; flex-direction: column; animation: slideIn 0.25s ease-out; overflow-y: auto; }
+    .drawer-panel.standalone { position: relative; width: 100%; max-width: 720px; height: 100%; margin: 0 auto; background: #fff; box-shadow: none; animation: none; }
     @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
 
     .drawer-header { padding: 20px 24px 16px; display: flex; justify-content: space-between; align-items: flex-start; }
@@ -239,7 +266,9 @@ export class RecordDetailsComponent implements OnInit, OnChanges {
   @Output() close = new EventEmitter<void>();
   @Output() actionTaken = new EventEmitter<void>();
 
-  activeTab = 'ai';
+  isStandalone = false;
+  loading = false;
+  activeTab = 'overview';
   recommendation: AiRecommendation | null = null;
   explanation: any = null;
   auditLogs: AuditLog[] = [];
@@ -251,23 +280,59 @@ export class RecordDetailsComponent implements OnInit, OnChanges {
     { id: 'audit', label: 'Audit History', icon: 'history' },
   ];
 
-  constructor(private api: ApiService) {}
+  constructor(
+    private api: ApiService,
+    private route: ActivatedRoute,
+    private router: Router,
+    private location: Location,
+  ) {}
 
-  ngOnInit(): void { this.loadDetails(); }
+  ngOnInit(): void {
+    const routeId = this.route.snapshot.paramMap.get('id');
+    if (routeId && !this.record) {
+      this.isStandalone = true;
+      this.loading = true;
+      this.api.getRecord(routeId).subscribe({
+        next: (full: any) => {
+          this.record = full;
+          this.recommendation = full.recommendations?.[0] || null;
+          this.auditLogs = full.auditLogs || [];
+          this.loading = false;
+          this.loadExplanation(routeId);
+        },
+        error: () => { this.loading = false; },
+      });
+    } else {
+      this.loadDetails();
+    }
+  }
+
   ngOnChanges(): void { this.loadDetails(); }
 
   loadDetails(): void {
     if (!this.record?.id) return;
 
-    this.api.getRecord(this.record.id).subscribe((full) => {
+    this.api.getRecord(this.record.id).subscribe((full: any) => {
       this.record = full;
       this.recommendation = full.recommendations?.[0] || null;
       this.auditLogs = full.auditLogs || [];
     });
+    this.loadExplanation(this.record.id);
+  }
 
-    this.api.explainRecord(this.record.id).subscribe((exp) => {
-      this.explanation = exp;
+  private loadExplanation(id: string): void {
+    this.api.explainRecord(id).subscribe({
+      next: (exp) => { this.explanation = exp; },
+      error: () => {},
     });
+  }
+
+  goBack(): void {
+    if (this.isStandalone) {
+      this.location.back();
+    } else {
+      this.close.emit();
+    }
   }
 
   acceptRecommendation(): void {
@@ -276,12 +341,14 @@ export class RecordDetailsComponent implements OnInit, OnChanges {
     const newStatus = statusMap[this.recommendation.suggestedAction] || 'Active';
     this.api.updateRecord(this.record.id, { status: newStatus } as any).subscribe(() => {
       this.actionTaken.emit();
+      if (this.isStandalone) this.loadDetails();
     });
   }
 
   performAction(action: string): void {
     this.api.bulkAction([this.record.id], action).subscribe(() => {
       this.actionTaken.emit();
+      if (this.isStandalone) this.loadDetails();
     });
   }
 

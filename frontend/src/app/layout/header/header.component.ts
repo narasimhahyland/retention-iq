@@ -1,125 +1,185 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+import { ApiService } from '../../core/services/api.service';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   template: `
     <header class="app-header">
       <div class="header-left">
-        <span class="material-symbols-outlined search-icon">search</span>
-        <input type="text" class="global-search" placeholder="Search records, policies, or ask AI..." />
-      </div>
-      <div class="header-right">
-        <button class="header-btn" title="Notifications">
-          <span class="material-symbols-outlined">notifications</span>
-          <span class="notif-dot"></span>
-        </button>
-        <button class="header-btn" title="Settings">
-          <span class="material-symbols-outlined">settings</span>
-        </button>
-        <div class="user-avatar" (click)="auth.logout()">
-          <span>{{ initials }}</span>
+        <div class="search-wrapper">
+          <span class="material-symbols-outlined search-icon">search</span>
+          <input
+            type="text"
+            placeholder="AI Search: try 'high risk HR contracts' or 'expiring finance docs'..."
+            [(ngModel)]="searchQuery"
+            (keydown.enter)="onSearch()"
+          />
         </div>
+      </div>
+
+      <div class="header-right">
+        <div class="icon-group">
+          <button class="icon-btn notif-btn" (click)="router.navigate(['/exceptions'])">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="notif-dot"></span>
+          </button>
+          <button class="icon-btn" (click)="router.navigate(['/ai-copilot'])">
+            <span class="material-symbols-outlined">settings</span>
+          </button>
+        </div>
+        <button class="compliance-btn" (click)="router.navigate(['/exceptions'])">
+          <span class="material-symbols-outlined">verified_user</span>
+          Compliance Alerts
+        </button>
       </div>
     </header>
   `,
   styles: [`
     .app-header {
-      height: 56px;
-      min-height: 56px;
+      height: 64px;
+      min-height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 32px;
-      background: var(--surface-lowest);
-      border-bottom: 1px solid rgba(198, 198, 205, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #f1f5f9;
     }
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 16px;
       flex: 1;
-      max-width: 480px;
     }
 
-    .search-icon {
-      color: var(--outline);
-      font-size: 20px;
-    }
-
-    .global-search {
-      border: none;
-      background: transparent;
-      font-size: 13.5px;
-      color: var(--on-surface);
-      outline: none;
+    .search-wrapper {
+      position: relative;
       width: 100%;
-      font-family: var(--font-body);
-      &::placeholder { color: var(--outline-variant); }
+      max-width: 448px;
+
+      .search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 20px;
+        color: #94a3b8;
+        pointer-events: none;
+      }
+
+      input {
+        width: 100%;
+        background: #f2f4f6;
+        border: none;
+        border-radius: 9999px;
+        padding: 8px 16px 8px 40px;
+        font-size: 14px;
+        color: #191c1e;
+        outline: none;
+        font-family: 'Inter', sans-serif;
+        transition: box-shadow 0.15s ease;
+
+        &::placeholder {
+          color: #94a3b8;
+        }
+
+        &:focus {
+          box-shadow: 0 0 0 1px #000000;
+        }
+      }
     }
 
     .header-right {
       display: flex;
       align-items: center;
+      gap: 16px;
+    }
+
+    .icon-group {
+      display: flex;
+      align-items: center;
       gap: 4px;
     }
 
-    .header-btn {
-      width: 36px;
-      height: 36px;
+    .icon-btn {
+      width: 40px;
+      height: 40px;
       border: none;
       background: transparent;
-      border-radius: 8px;
+      border-radius: 50%;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      transition: background 0.15s;
-      .material-symbols-outlined { font-size: 20px; color: var(--on-surface-variant); }
-      &:hover { background: var(--surface-low); }
+      transition: color 0.15s ease;
+
+      .material-symbols-outlined {
+        font-size: 22px;
+        color: #64748b;
+      }
+
+      &:hover .material-symbols-outlined {
+        color: #020617;
+      }
     }
 
-    .notif-dot {
+    .notif-btn .notif-dot {
       position: absolute;
       top: 8px;
       right: 8px;
-      width: 7px;
-      height: 7px;
-      background: var(--error);
+      width: 8px;
+      height: 8px;
+      background: #ba1a1a;
       border-radius: 50%;
-      border: 1.5px solid var(--surface-lowest);
+      border: 2px solid #ffffff;
     }
 
-    .user-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), var(--primary-container));
-      color: white;
+    .compliance-btn {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: #000000;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
       font-size: 12px;
       font-weight: 700;
-      font-family: var(--font-headline);
+      font-family: 'Inter', sans-serif;
       cursor: pointer;
-      margin-left: 8px;
-      transition: opacity 0.15s;
-      &:hover { opacity: 0.85; }
+      transition: all 0.15s ease;
+
+      .material-symbols-outlined {
+        font-size: 18px;
+      }
+
+      &:hover {
+        background: #111c2d;
+      }
     }
   `],
 })
 export class HeaderComponent {
-  constructor(public auth: AuthService) {}
+  searchQuery = '';
 
-  get initials(): string {
-    const user = this.auth.currentUser();
-    if (!user?.name) return 'CA';
-    return user.name.split(' ').map((n: string) => n[0]).join('').toUpperCase();
+  constructor(public auth: AuthService, public router: Router, private api: ApiService) {}
+
+  onSearch(): void {
+    if (!this.searchQuery.trim()) return;
+    this.router.navigate(['/retention-review'], { queryParams: { aiSearch: this.searchQuery } });
+    this.searchQuery = '';
   }
 }

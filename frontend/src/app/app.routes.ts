@@ -14,6 +14,7 @@ export const routes: Routes = [
       { path: 'policies', loadComponent: () => import('./features/policy-explorer/policy-explorer.component').then(m => m.PolicyExplorerComponent) },
       { path: 'ai-assistant', loadComponent: () => import('./features/ai-copilot/ai-copilot.component').then(m => m.AiCopilotComponent) },
       { path: 'intake-scan', loadComponent: () => import('./features/intake-scan/intake-scan.component').then(m => m.IntakeScanComponent) },
+      { path: 'record/:id', loadComponent: () => import('./features/record-details/record-details.component').then(m => m.RecordDetailsComponent) },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ],
   },

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Compliance Exceptions | RetentionIQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f4f6",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#79849a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface-tint": "#545f73",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "primary-fixed-dim": "#bcc7de",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-surface-variant": "#45464d",
+                        "on-background": "#191c1e",
+                        "secondary": "#505f76",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#bcc7de",
+                        "on-tertiary-fixed": "#271901",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "secondary-fixed": "#d3e4fe",
+                        "secondary-container": "#d0e1fb",
+                        "primary-container": "#111c2d",
+                        "surface-variant": "#e0e3e5",
+                        "outline-variant": "#c6c6cd",
+                        "surface-dim": "#d8dadc",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#54647a",
+                        "on-primary-fixed": "#111c2d",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "tertiary-container": "#271901",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "primary": "#000000",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-surface": "#191c1e",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "tertiary": "#000000",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#98805d",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "background": "#f7f9fb",
+                        "outline": "#76777d",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#d8e3fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-900 flex flex-col p-4 space-y-2 z-50">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-slate-950 dark:text-white leading-tight">RetentionIQ</h1>
+<p class="text-[10px] uppercase tracking-widest text-secondary font-bold">Enterprise Records</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="text-sm font-medium">Records Workbench</span>
+</a>
+<!-- ACTIVE STATE: Exceptions -->
+<a class="flex items-center gap-3 px-3 py-2 bg-slate-200 dark:bg-slate-800 text-slate-950 dark:text-white rounded-lg scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">report_problem</span>
+<span class="text-sm font-semibold">Exceptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">policy</span>
+<span class="text-sm font-medium">Policy Explorer</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+<span class="text-sm font-medium">AI Assistant</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">document_scanner</span>
+<span class="text-sm font-medium">Intake Scan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="text-sm font-medium">History</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="text-sm font-medium">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="text-sm font-medium">Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- Urgent Banner -->
+<div class="bg-error text-on-error px-8 py-2 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sm">warning</span>
+<p class="text-xs font-bold uppercase tracking-wider">Critical Exception: Legal hold override detected on 14 items scheduled for disposal.</p>
+</div>
+<button class="text-[10px] font-black underline uppercase">Take Action</button>
+</div>
+<!-- Header -->
+<header class="h-20 flex justify-between items-center w-full px-8 sticky top-0 z-40 glass-panel border-b border-outline-variant/10">
+<div class="flex flex-col">
+<div class="flex items-center gap-3">
+<h2 class="font-headline text-2xl font-bold tracking-tight text-slate-900">Compliance Exceptions</h2>
+<span class="px-2 py-0.5 bg-error-container text-on-error-container text-[10px] font-bold rounded uppercase tracking-wider">12 Active Issues</span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium">Monitor policy mismatches, legal hold conflicts, and retention issues requiring review.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="absolute inset-y-0 left-3 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-sm w-72 focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search exceptions by ID or record name..." type="text"/>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:bg-slate-800 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Export Exceptions
+                </button>
+</div>
+</header>
+<div class="p-8 space-y-8 max-w-[1600px] mx-auto">
+<!-- Summary Cards (Monitoring Center Feel) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/10 shadow-[0px_4px_12px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-tertiary-container mb-2">Policy Mismatches</p>
+<h3 class="font-headline text-3xl font-extrabold text-on-surface">28</h3>
+</div>
+<div class="mt-3 flex items-center gap-1 text-[10px] font-semibold text-on-tertiary-container">
+<span class="material-symbols-outlined text-sm">update</span>
+                        4 pending review
+                    </div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/10 shadow-[0px_4px_12px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-secondary mb-2">Missing Metadata</p>
+<h3 class="font-headline text-3xl font-extrabold text-on-surface">1.2k</h3>
+</div>
+<div class="mt-3 flex items-center gap-1 text-[10px] font-semibold text-secondary">
+<span class="material-symbols-outlined text-sm">category</span>
+                        85% auto-fillable
+                    </div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/10 shadow-[0px_4px_12px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-error mb-2">Legal Hold Conflicts</p>
+<h3 class="font-headline text-3xl font-extrabold text-error">14</h3>
+</div>
+<div class="mt-3 flex items-center gap-1 text-[10px] font-semibold text-error">
+<span class="material-symbols-outlined text-sm">gavel</span>
+                        Requires immediate intervention
+                    </div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/10 shadow-[0px_4px_12px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-on-secondary-container mb-2">Expiring Soon</p>
+<h3 class="font-headline text-3xl font-extrabold text-on-surface">152</h3>
+</div>
+<div class="mt-3 flex items-center gap-1 text-[10px] font-semibold text-on-secondary-container">
+<span class="material-symbols-outlined text-sm">timer</span>
+                        Within 30 days
+                    </div>
+</div>
+<div class="bg-error-container/20 p-5 rounded-xl border border-error/10 shadow-[0px_4px_12px_rgba(186,26,26,0.05)] flex flex-col justify-between">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-error mb-2">Critical Risk</p>
+<h3 class="font-headline text-3xl font-extrabold text-error">04</h3>
+</div>
+<div class="mt-3 flex items-center gap-1 text-[10px] font-semibold text-error">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                        +2 since yesterday
+                    </div>
+</div>
+</section>
+<!-- Monitoring Center Grid -->
+<div class="space-y-4">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="inline-flex bg-surface-container p-1 rounded-xl">
+<button class="px-5 py-2 rounded-lg bg-white text-on-surface text-xs font-bold shadow-sm">All Alerts</button>
+<button class="px-5 py-2 rounded-lg text-secondary hover:text-on-surface text-xs font-bold transition-colors">Critical</button>
+<button class="px-5 py-2 rounded-lg text-secondary hover:text-on-surface text-xs font-bold transition-colors">High</button>
+<button class="px-5 py-2 rounded-lg text-secondary hover:text-on-surface text-xs font-bold transition-colors">Medium</button>
+<button class="px-5 py-2 rounded-lg text-secondary hover:text-on-surface text-xs font-bold transition-colors">Low</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-3 py-2 bg-surface-container-lowest border border-outline-variant/30 rounded-lg text-xs font-bold hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+                            Filter View
+                        </button>
+<button class="flex items-center gap-2 px-3 py-2 bg-surface-container-lowest border border-outline-variant/30 rounded-lg text-xs font-bold hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[16px]">sort</span>
+                            Sort
+                        </button>
+</div>
+</div>
+<!-- Alert Table -->
+<div class="bg-surface-container-lowest border border-outline-variant/10 rounded-2xl overflow-hidden shadow-[0px_12px_32px_rgba(25,28,30,0.03)]">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 border-b border-outline-variant/10">
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-secondary">Alert Type</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-secondary">Record Name</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-secondary">Department</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-secondary text-center">Severity</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-secondary">Issue Summary</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-secondary text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<!-- Row 1: Legal Hold Conflict -->
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-error-container/20 text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">gavel</span>
+</div>
+<span class="text-xs font-bold">Legal Hold Conflict</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Financial_Audit_2022_Q4.zip</span>
+<span class="text-[10px] text-secondary">ID: #REC-88421</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-xs font-medium px-2 py-1 bg-surface-container rounded-md">Finance &amp; Treasury</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex justify-center">
+<span class="px-2 py-0.5 rounded bg-error text-white text-[9px] font-black uppercase">Critical</span>
+</div>
+</td>
+<td class="px-6 py-5 max-w-xs">
+<p class="text-xs text-on-surface-variant leading-relaxed">Disposal blocked: Item under litigation hold (Smith v. Global) despite reaching retention limit.</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 text-[10px] font-bold text-secondary hover:bg-surface-container rounded-md transition-colors">Open Record</button>
+<button class="px-3 py-1.5 text-[10px] font-bold bg-error text-white rounded-md hover:bg-error/90 transition-colors">Resolve</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Policy Mismatch -->
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed/30 text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">policy</span>
+</div>
+<span class="text-xs font-bold">Policy Mismatch</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Employee_Benefits_Master_List</span>
+<span class="text-[10px] text-secondary">ID: #REC-90032</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-xs font-medium px-2 py-1 bg-surface-container rounded-md">Human Resources</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex justify-center">
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed text-[9px] font-black uppercase">Medium</span>
+</div>
+</td>
+<td class="px-6 py-5 max-w-xs">
+<p class="text-xs text-on-surface-variant leading-relaxed">Assigned policy (V1.2) is deprecated. Required update to Global Retention V2.0.</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 text-[10px] font-bold text-secondary hover:bg-surface-container rounded-md transition-colors">Open Record</button>
+<button class="px-3 py-1.5 text-[10px] font-bold bg-primary text-white rounded-md hover:bg-slate-800 transition-colors">Assign</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Metadata Gap -->
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">category</span>
+</div>
+<span class="text-xs font-bold">Missing Metadata</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">APAC_Marketing_Strategy_2023</span>
+<span class="text-[10px] text-secondary">ID: #REC-77615</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-xs font-medium px-2 py-1 bg-surface-container rounded-md">Marketing</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex justify-center">
+<span class="px-2 py-0.5 rounded bg-on-secondary-container text-white text-[9px] font-black uppercase">Low</span>
+</div>
+</td>
+<td class="px-6 py-5 max-w-xs">
+<p class="text-xs text-on-surface-variant leading-relaxed">Missing 'Origin City' tag. Required for automated geo-retention rules in Singapore.</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 text-[10px] font-bold text-secondary hover:bg-surface-container rounded-md transition-colors">Open Record</button>
+<button class="px-3 py-1.5 text-[10px] font-bold bg-secondary text-white rounded-md hover:bg-slate-700 transition-colors">Assign</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: GDPR Deletion Conflict -->
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-error-container/20 text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">error</span>
+</div>
+<span class="text-xs font-bold">Privacy Conflict</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-on-surface">Client_Onboarding_EU_2021</span>
+<span class="text-[10px] text-secondary">ID: #REC-44301</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-xs font-medium px-2 py-1 bg-surface-container rounded-md">Operations</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex justify-center">
+<span class="px-2 py-0.5 rounded bg-error text-white text-[9px] font-black uppercase">High</span>
+</div>
+</td>
+<td class="px-6 py-5 max-w-xs">
+<p class="text-xs text-on-surface-variant leading-relaxed">GDPR deletion request (Right to Erasure) conflicts with statutory 5-year anti-money laundering hold.</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 text-[10px] font-bold text-secondary hover:bg-surface-container rounded-md transition-colors">Open Record</button>
+<button class="px-3 py-1.5 text-[10px] font-bold bg-primary text-white rounded-md hover:bg-slate-800 transition-colors">Resolve</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Table Footer / Pagination -->
+<div class="px-6 py-4 bg-slate-50 flex items-center justify-between">
+<p class="text-[10px] font-bold text-secondary uppercase tracking-widest">Showing 4 of 12 active exceptions</p>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded hover:bg-surface-container transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<span class="px-2 text-[10px] font-bold">1 / 3</span>
+<button class="p-1 rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Intelligence Status -->
+<section class="bg-primary-container rounded-2xl p-8 overflow-hidden relative border border-white/10 shadow-xl">
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+<svg class="w-full h-full text-white fill-current" viewbox="0 0 100 100">
+<path d="M0 100 Q 25 50 50 100 T 100 100" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+<path d="M0 80 Q 30 40 60 80 T 100 80" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+</svg>
+</div>
+<div class="relative z-10 flex flex-col md:flex-row items-center gap-10">
+<div class="flex-1 space-y-4">
+<div class="flex items-center gap-2">
+<span class="inline-block w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+<span class="text-xs font-bold text-slate-300 uppercase tracking-widest">Proactive Engine v4.2 Active</span>
+</div>
+<h3 class="font-headline text-3xl font-extrabold text-white leading-tight">Continuous monitoring for metadata anomalies.</h3>
+<p class="text-slate-400 text-sm max-w-xl">Our compliance engine is currently scanning 2.4M records across 14 global repositories. No new high-severity policy mismatches detected in the last 4 hours.</p>
+<div class="pt-2">
+<button class="px-6 py-3 bg-white text-primary-container font-black text-xs rounded-lg hover:scale-[1.02] transition-transform shadow-lg uppercase tracking-wider">Trigger Manual Compliance Audit</button>
+</div>
+</div>
+<div class="w-full md:w-80 glass-panel border border-white/20 rounded-xl p-5 space-y-4">
+<div class="flex justify-between items-center border-b border-white/10 pb-3">
+<h5 class="text-white text-xs font-bold uppercase tracking-widest">System Health Logs</h5>
+<button class="text-[10px] font-bold text-slate-300 underline">History</button>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs">
+<span class="text-slate-400">Cross-border validation</span>
+<span class="text-emerald-400 font-bold">PASSED</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-slate-400">PII scrub verification</span>
+<span class="text-emerald-400 font-bold">PASSED</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-slate-400">Immutable storage check</span>
+<span class="text-on-tertiary-fixed font-bold">PENDING</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

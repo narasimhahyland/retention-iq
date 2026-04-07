@@ -1,120 +1,108 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-sidebar',
   standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive],
   template: `
-    <nav class="sidebar">
-      <div class="sidebar-brand">
+    <aside class="sidebar">
+      <div class="brand">
         <div class="brand-icon">
-          <span class="material-symbols-outlined">verified_user</span>
+          <span class="material-symbols-outlined">inventory_2</span>
         </div>
-        <div class="brand-text">
-          <span class="brand-name">RetentionIQ</span>
-          <span class="brand-tag">AI Compliance</span>
+        <div>
+          <h1 class="brand-name">RetentionIQ</h1>
+          <p class="brand-tag">Enterprise Records</p>
         </div>
       </div>
 
-      <div class="nav-section">
-        <span class="nav-label">Overview</span>
-        @for (item of mainNav; track item.path) {
+      <nav class="nav-items">
+        @for (item of navItems; track item.path) {
           <a class="nav-item" [routerLink]="item.path" routerLinkActive="active">
-            <span class="material-symbols-outlined">{{ item.icon }}</span>
-            <span class="nav-text">{{ item.label }}</span>
-            @if (item.badge) {
-              <span class="nav-badge">{{ item.badge }}</span>
-            }
+            <span class="material-symbols-outlined nav-icon">{{ item.icon }}</span>
+            <span class="nav-label">{{ item.label }}</span>
           </a>
         }
-      </div>
+      </nav>
 
-      <div class="nav-section">
-        <span class="nav-label">Intelligence</span>
-        @for (item of aiNav; track item.path) {
-          <a class="nav-item" [routerLink]="item.path" routerLinkActive="active">
-            <span class="material-symbols-outlined">{{ item.icon }}</span>
-            <span class="nav-text">{{ item.label }}</span>
-          </a>
-        }
-      </div>
-
-      <div class="sidebar-footer">
-        <div class="compliance-score">
-          <div class="score-ring">
-            <svg viewBox="0 0 36 36">
-              <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-              <path class="ring-fill" [attr.stroke-dasharray]="'86, 100'" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-            </svg>
-            <span class="score-value">86%</span>
+      <div class="user-section">
+        <div class="user-profile">
+          <div class="user-avatar">
+            <span class="material-symbols-outlined">person</span>
           </div>
-          <div class="score-info">
-            <span class="score-label">Health Score</span>
-            <span class="score-status">Stable</span>
+          <div class="user-info">
+            <p class="user-name">Compliance Lead</p>
+            <p class="user-role">Admin Access</p>
           </div>
         </div>
       </div>
-    </nav>
+    </aside>
   `,
   styles: [`
     .sidebar {
-      width: 260px;
-      min-width: 260px;
+      width: 256px;
+      min-width: 256px;
       height: 100vh;
-      background: var(--surface-lowest);
+      position: fixed;
+      left: 0;
+      top: 0;
+      background: #f8fafc;
       display: flex;
       flex-direction: column;
-      border-right: 1px solid rgba(198, 198, 205, 0.2);
+      padding: 24px 16px;
+      z-index: 50;
     }
 
-    .sidebar-brand {
-      padding: 20px 20px 24px;
+    .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      padding: 0 8px;
+      margin-bottom: 40px;
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-container));
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      background: #000000;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      .material-symbols-outlined { color: white; font-size: 22px; }
+
+      .material-symbols-outlined {
+        color: #ffffff;
+        font-size: 16px;
+      }
     }
 
     .brand-name {
-      font-family: var(--font-headline);
-      font-weight: 800;
-      font-size: 18px;
-      color: var(--on-surface);
-      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: #020617;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin: 0;
     }
 
     .brand-tag {
-      font-size: 11px;
-      color: var(--on-surface-variant);
-      font-weight: 500;
-      letter-spacing: 0.5px;
-    }
-
-    .nav-section {
-      padding: 0 12px;
-      margin-bottom: 8px;
-    }
-
-    .nav-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--outline);
+      font-size: 10px;
+      color: #64748b;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      padding: 12px 12px 8px;
+      margin: 0;
+    }
+
+    .nav-items {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .nav-item {
@@ -123,106 +111,94 @@ import { CommonModule } from '@angular/common';
       gap: 12px;
       padding: 10px 12px;
       border-radius: 8px;
-      color: var(--on-surface-variant);
+      color: #64748b;
       text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 400;
       transition: all 0.15s ease;
-      margin-bottom: 2px;
+      border-right: 2px solid transparent;
 
-      .material-symbols-outlined { font-size: 20px; }
+      .nav-icon {
+        font-size: 20px;
+      }
 
       &:hover {
-        background: var(--surface-low);
-        color: var(--on-surface);
+        background: rgba(226, 232, 240, 0.5);
       }
 
       &.active {
-        background: var(--primary-container);
-        color: white;
-        .material-symbols-outlined { color: white; }
-        .nav-badge { background: rgba(255,255,255,0.2); color: white; }
+        color: #020617;
+        font-weight: 600;
+        background: rgba(226, 232, 240, 0.5);
+        border-right-color: #020617;
+        opacity: 0.8;
+
+        .nav-icon {
+          color: #020617;
+        }
       }
     }
 
-    .nav-badge {
-      margin-left: auto;
-      background: var(--error-container);
-      color: var(--error);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 10px;
+    .user-section {
+      padding-top: 24px;
+      border-top: 1px solid #e2e8f0;
     }
 
-    .sidebar-footer {
-      margin-top: auto;
-      padding: 16px 20px 20px;
-      border-top: 1px solid rgba(198, 198, 205, 0.2);
-    }
-
-    .compliance-score {
+    .user-profile {
       display: flex;
       align-items: center;
       gap: 12px;
+      padding: 8px 12px;
     }
 
-    .score-ring {
-      position: relative;
-      width: 44px;
-      height: 44px;
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e0e3e5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
 
-      svg { transform: rotate(-90deg); }
-
-      .ring-bg {
-        fill: none;
-        stroke: var(--surface-high);
-        stroke-width: 3;
-      }
-
-      .ring-fill {
-        fill: none;
-        stroke: #16a34a;
-        stroke-width: 3;
-        stroke-linecap: round;
+      .material-symbols-outlined {
+        font-size: 18px;
+        color: #64748b;
       }
     }
 
-    .score-value {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-family: var(--font-headline);
+    .user-info {
+      overflow: hidden;
+    }
+
+    .user-name {
       font-size: 12px;
       font-weight: 700;
-      color: var(--on-surface);
+      color: #020617;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .score-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--on-surface);
-    }
-
-    .score-status {
-      font-size: 11px;
-      color: #16a34a;
-      font-weight: 500;
+    .user-role {
+      font-size: 10px;
+      color: #64748b;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   `],
 })
 export class SidebarComponent {
-  mainNav = [
-    { path: '/dashboard', icon: 'dashboard', label: 'Dashboard', badge: '' },
-    { path: '/retention-review', icon: 'fact_check', label: 'Retention Review', badge: '' },
-    { path: '/exceptions', icon: 'warning', label: 'Exceptions', badge: '142' },
-    { path: '/policies', icon: 'policy', label: 'Policies', badge: '' },
-  ];
+  constructor(public auth: AuthService) {}
 
-  aiNav = [
-    { path: '/ai-assistant', icon: 'smart_toy', label: 'AI Assistant', badge: '' },
-    { path: '/intake-scan', icon: 'document_scanner', label: 'Intake Scan', badge: '' },
+  navItems = [
+    { path: '/dashboard', icon: 'dashboard', label: 'Dashboard' },
+    { path: '/retention-review', icon: 'inventory_2', label: 'Records Workbench' },
+    { path: '/policies', icon: 'policy', label: 'Policy Explorer' },
+    { path: '/exceptions', icon: 'warning', label: 'Exceptions' },
+    { path: '/ai-assistant', icon: 'smart_toy', label: 'AI Assistant' },
+    { path: '/intake-scan', icon: 'document_scanner', label: 'Intake Scan' },
   ];
 }

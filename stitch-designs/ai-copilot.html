@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Assistant - RetentionIQ</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "secondary-fixed": "#d3e4fe",
+                "outline-variant": "#c6c6cd",
+                "surface-bright": "#f7f9fb",
+                "surface": "#f7f9fb",
+                "on-primary-fixed": "#111c2d",
+                "primary-container": "#111c2d",
+                "on-tertiary-container": "#98805d",
+                "on-secondary": "#ffffff",
+                "tertiary-container": "#271901",
+                "primary": "#000000",
+                "tertiary-fixed": "#fcdeb5",
+                "on-surface-variant": "#45464d",
+                "outline": "#76777d",
+                "on-error-container": "#93000a",
+                "surface-tint": "#545f73",
+                "secondary-fixed-dim": "#b7c8e1",
+                "on-primary-fixed-variant": "#3c475a",
+                "tertiary": "#000000",
+                "surface-container-low": "#f2f4f6",
+                "background": "#f7f9fb",
+                "tertiary-fixed-dim": "#dec29a",
+                "surface-dim": "#d8dadc",
+                "surface-container-high": "#e6e8ea",
+                "secondary-container": "#d0e1fb",
+                "on-surface": "#191c1e",
+                "inverse-on-surface": "#eff1f3",
+                "on-secondary-fixed-variant": "#38485d",
+                "on-secondary-fixed": "#0b1c30",
+                "error-container": "#ffdad6",
+                "on-secondary-container": "#54647a",
+                "on-primary-container": "#79849a",
+                "error": "#ba1a1a",
+                "secondary": "#505f76",
+                "inverse-surface": "#2d3133",
+                "surface-container-highest": "#e0e3e5",
+                "primary-fixed": "#d8e3fb",
+                "on-tertiary": "#ffffff",
+                "primary-fixed-dim": "#bcc7de",
+                "surface-container": "#eceef0",
+                "on-background": "#191c1e",
+                "inverse-primary": "#bcc7de",
+                "on-tertiary-fixed-variant": "#574425",
+                "on-primary": "#ffffff",
+                "on-error": "#ffffff",
+                "surface-variant": "#e0e3e5",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed": "#271901"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+      body { font-family: 'Inter', sans-serif; }
+      .font-headline { font-family: 'Manrope', sans-serif; }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-slate-50 dark:bg-slate-900 flex flex-col py-6 px-4 shadow-[0px_12px_32px_rgba(25,28,30,0.06)] z-20">
+<div class="mb-10 px-2 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-black dark:text-white font-headline">RetentionIQ</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Enterprise Records</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 transition-all duration-200 ease-out rounded-lg font-label" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 transition-all duration-200 ease-out rounded-lg font-label" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                Workbench
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 transition-all duration-200 ease-out rounded-lg font-label" href="#">
+<span class="material-symbols-outlined" data-icon="policy">policy</span>
+                Policy Explorer
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-800 text-black dark:text-white font-bold rounded-lg shadow-sm font-label" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+                AI Assistant
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 transition-all duration-200 ease-out rounded-lg font-label" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+                History
+            </a>
+</nav>
+<div class="mt-auto border-t border-slate-200 pt-6 space-y-1">
+<button class="w-full mb-6 bg-primary text-white py-3 px-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                New Archive
+            </button>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 transition-all duration-200 ease-out rounded-lg font-label" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 transition-all duration-200 ease-out rounded-lg font-label" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Sign Out
+            </a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-white/85 backdrop-blur-md flex items-center justify-between px-8 w-full z-10">
+<div class="flex items-center gap-4">
+<h2 class="font-headline text-xl font-bold tracking-tight text-slate-950">Compliance Copilot</h2>
+<div class="h-4 w-px bg-slate-200"></div>
+<span class="text-on-primary-container text-xs font-medium bg-secondary-container/30 px-2 py-1 rounded">Session: Active</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<input class="bg-surface-container-low border-none rounded-full px-10 py-1.5 text-sm w-64 focus:ring-1 focus:ring-primary/20 transition-all font-body" placeholder="Global search..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg" data-icon="search">search</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden ml-2 border border-slate-200">
+<img alt="User profile" data-alt="professional portrait of a compliance officer in a clean office setting, soft corporate lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNdE-jmP4tPI_zpCie4M3NDM8rPGhgxMMPOGcIplPEv8LU2_D53C_LFhOmH-oqe5YE9BHzdF-NI-zKMcUIF8efjJPBLh7XYXN6gsGWR93WeeYg1T4xfswNKF6zNsjfUYpgdXk-lyNBmKkKARCQET8WQ7yLiF2gPH8oYgIEOBnnS_MsOuckde_OfK79Tiz7puDy0Zy5fQgzx5FpvL0JSvWztiz0GkC_xPkcucZ49_zReOJzGuakJUa49YErr5bZq6bzR5jUs8ydJ5Q7"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 h-screen flex flex-col bg-surface overflow-hidden">
+<!-- Chat Display Area -->
+<div class="flex-1 overflow-y-auto p-8 flex flex-col gap-8 pb-32">
+<!-- User Message -->
+<div class="flex justify-end items-start gap-4">
+<div class="max-w-[70%] space-y-1">
+<div class="bg-primary text-white px-5 py-3 rounded-2xl rounded-tr-none shadow-sm">
+<p class="text-sm font-body leading-relaxed">Show me the retention analysis for the Q3 Financial Audit document and check for any legal hold conflicts.</p>
+</div>
+<div class="text-[10px] text-right text-slate-400 font-medium px-2">SENT 10:42 AM</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-slate-900 flex-shrink-0 flex items-center justify-center text-[10px] font-bold text-white uppercase">JD</div>
+</div>
+<!-- AI Message -->
+<div class="flex justify-start items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-primary-container text-white flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="max-w-[85%] space-y-4">
+<div class="bg-surface-container-lowest border border-outline-variant/10 px-6 py-5 rounded-2xl rounded-tl-none shadow-[0px_4px_24px_rgba(0,0,0,0.02)]">
+<h4 class="font-headline font-bold text-slate-900 mb-2">Retention Analysis: Q3_Financial_Audit_2023.pdf</h4>
+<p class="text-sm text-slate-600 leading-relaxed font-body mb-4">
+                            I've analyzed the document against your enterprise retention schedule (Global-FIN-02). Here is the compliance breakdown:
+                        </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+<div class="p-3 bg-success-container/10 border-l-4 border-emerald-500 flex items-center gap-3">
+<span class="material-symbols-outlined text-emerald-600" data-icon="check_circle">check_circle</span>
+<div>
+<p class="text-[10px] uppercase font-bold text-emerald-700 tracking-wider">Retention Status</p>
+<p class="text-xs text-slate-800">Minimum requirement (7 years) met.</p>
+</div>
+</div>
+<div class="p-3 bg-secondary-container/20 border-l-4 border-slate-500 flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-600" data-icon="gavel">gavel</span>
+<div>
+<p class="text-[10px] uppercase font-bold text-slate-700 tracking-wider">Legal Hold</p>
+<p class="text-xs text-slate-800">No active legal hold detected.</p>
+</div>
+</div>
+</div>
+<!-- Mini Grid of Matching Records -->
+<div class="bg-surface-container-low rounded-xl p-4">
+<div class="flex items-center justify-between mb-3 px-1">
+<span class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Related Audit Records</span>
+<button class="text-[11px] text-primary font-bold hover:underline">View Workbench</button>
+</div>
+<div class="grid grid-cols-1 gap-2">
+<div class="flex items-center justify-between p-3 bg-white rounded-lg border border-outline-variant/10 hover:border-primary/20 transition-all cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="p-1.5 bg-slate-50 rounded">
+<span class="material-symbols-outlined text-sm text-slate-600" data-icon="description">description</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-slate-900">Q3_Tax_Workpapers.xlsx</p>
+<p class="text-[10px] text-slate-500">Modified: Sep 12, 2023</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="open_in_new">open_in_new</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-white rounded-lg border border-outline-variant/10 hover:border-primary/20 transition-all cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="p-1.5 bg-slate-50 rounded">
+<span class="material-symbols-outlined text-sm text-slate-600" data-icon="description">description</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-slate-900">Internal_Audit_Summary_v2.pdf</p>
+<p class="text-[10px] text-slate-500">Modified: Oct 02, 2023</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="open_in_new">open_in_new</span>
+</div>
+</div>
+</div>
+</div>
+<div class="text-[10px] text-left text-slate-400 font-medium px-2">COPILOT 10:43 AM</div>
+</div>
+</div>
+<!-- AI Message (Waiting for Input) -->
+<div class="flex justify-start items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-primary-container text-white flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="max-w-[70%] space-y-2">
+<div class="bg-surface-container-lowest border border-outline-variant/10 px-5 py-3 rounded-2xl rounded-tl-none shadow-sm">
+<p class="text-sm text-slate-600 font-body italic">How else can I help with your records today?</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Interaction Zone -->
+<div class="fixed bottom-0 right-0 left-64 p-8 bg-gradient-to-t from-background via-background/95 to-transparent">
+<div class="max-w-4xl mx-auto space-y-4">
+<!-- Prompt Chips -->
+<div class="flex flex-wrap gap-2 justify-center">
+<button class="bg-white border border-outline-variant/20 hover:border-primary/40 px-4 py-2 rounded-full text-xs font-semibold text-slate-700 transition-all flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-slate-400" data-icon="schedule">schedule</span>
+                        Show records expiring this month
+                    </button>
+<button class="bg-white border border-outline-variant/20 hover:border-primary/40 px-4 py-2 rounded-full text-xs font-semibold text-slate-700 transition-all flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-error" data-icon="warning">warning</span>
+                        Find high-risk HR records
+                    </button>
+<button class="bg-white border border-outline-variant/20 hover:border-primary/40 px-4 py-2 rounded-full text-xs font-semibold text-slate-700 transition-all flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-emerald-500" data-icon="delete_sweep">delete_sweep</span>
+                        What can be safely deleted?
+                    </button>
+<button class="bg-white border border-outline-variant/20 hover:border-primary/40 px-4 py-2 rounded-full text-xs font-semibold text-slate-700 transition-all flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-slate-400" data-icon="balance">balance</span>
+                        Check for legal hold conflicts
+                    </button>
+</div>
+<!-- Input Box -->
+<div class="relative bg-white border border-outline-variant/30 rounded-2xl p-1.5 shadow-xl flex items-center group focus-within:ring-2 focus-within:ring-primary/5 transition-all">
+<div class="flex-1 flex items-center gap-3 px-4">
+<span class="material-symbols-outlined text-slate-400" data-icon="attach_file">attach_file</span>
+<input class="w-full border-none focus:ring-0 text-sm py-3 text-slate-900 placeholder:text-slate-400 font-body" placeholder="Ask anything about your retention policies..." type="text"/>
+</div>
+<button class="bg-primary text-white w-10 h-10 rounded-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<p class="text-[10px] text-center text-slate-400 font-medium">RetentionIQ AI may provide automated suggestions. Always verify with official compliance policy.</p>
+</div>
+</div>
+</main>
+<!-- Context Floating Panel (Asymmetric Detail) -->
+<aside class="fixed top-24 right-8 w-72 h-[calc(100vh-12rem)] bg-white/80 backdrop-blur-xl border border-outline-variant/10 rounded-2xl shadow-2xl z-10 overflow-hidden flex flex-col p-6 space-y-6">
+<div>
+<h3 class="font-headline font-bold text-slate-900 mb-1">Session Context</h3>
+<p class="text-[11px] text-slate-500 uppercase tracking-wider font-bold">Active Record Set: Finance</p>
+</div>
+<div class="space-y-4">
+<div class="p-4 bg-slate-50 rounded-xl">
+<p class="text-[11px] text-slate-400 mb-2 font-bold">TOP RISK CATEGORIES</p>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-slate-700">PII Data</span>
+<span class="text-[10px] px-2 py-0.5 bg-error-container text-on-error-container rounded font-bold">82%</span>
+</div>
+<div class="w-full bg-slate-200 h-1 rounded-full overflow-hidden">
+<div class="bg-error w-[82%] h-full"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-slate-700">Legacy ERP</span>
+<span class="text-[10px] px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded font-bold">24%</span>
+</div>
+<div class="w-full bg-slate-200 h-1 rounded-full overflow-hidden">
+<div class="bg-secondary w-[24%] h-full"></div>
+</div>
+</div>
+</div>
+<div class="p-4 border border-outline-variant/20 rounded-xl space-y-3">
+<p class="text-[11px] text-slate-400 font-bold uppercase">Copilot Capabilities</p>
+<ul class="space-y-2">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-sm text-slate-400 mt-0.5" data-icon="bolt">bolt</span>
+<span class="text-xs text-slate-600">Cross-reference records with 120+ jurisdictions</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-sm text-slate-400 mt-0.5" data-icon="lock">lock</span>
+<span class="text-xs text-slate-600">Validate encryption for PII sensitive folders</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-sm text-slate-400 mt-0.5" data-icon="auto_delete">auto_delete</span>
+<span class="text-xs text-slate-600">Queue bulk deletion batches for approval</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-slate-100">
+<button class="w-full flex items-center justify-between p-3 bg-primary-container text-white rounded-xl group transition-all">
+<span class="text-xs font-bold">Export Chat Transcript</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform" data-icon="download">download</span>
+</button>
+</div>
+</aside>
+</body></html>

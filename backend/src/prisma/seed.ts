@@ -209,8 +209,12 @@ async function main() {
   for (const group of allRecords) {
     for (const name of group.names) {
       recordCounter++;
-      const createdDate = randomDate(new Date('2014-01-01'), new Date('2024-06-01'));
-      const lastAccessed = randomDate(createdDate, new Date('2026-03-31'));
+      const createdDate = recordCounter % 4 === 0
+        ? randomDate(new Date('2026-01-01'), new Date('2026-04-07'))
+        : recordCounter % 3 === 0
+          ? randomDate(new Date('2025-06-01'), new Date('2025-12-31'))
+          : randomDate(new Date('2014-01-01'), new Date('2025-05-31'));
+      const lastAccessed = randomDate(createdDate, new Date('2026-04-07'));
       const risk = pick(riskLevels);
       const isLegalHold = Math.random() < 0.15;
       const hasExpiryYear = policyMap[group.policyCategory]?.retentionYears || 3;
@@ -332,14 +336,32 @@ async function main() {
     ],
   });
 
+  const [seedTotal, seedRiskGroups, seedLegalHold, seedArchive, seedDelete, seedMissingMeta, seedPolicyMismatch] = await Promise.all([
+    prisma.record.count(),
+    prisma.record.groupBy({ by: ['riskLevel'], _count: { id: true } }),
+    prisma.record.count({ where: { legalHold: true } }),
+    prisma.record.count({ where: { status: 'Active', lastAccessed: { lt: new Date(Date.now() - 365 * 2 * 24 * 60 * 60 * 1000) } } }),
+    prisma.record.count({ where: { status: 'Delete Eligible', legalHold: false } }),
+    prisma.record.count({ where: { metadata: { equals: null } } }),
+    prisma.record.count({ where: { recommendations: { some: { policyMismatches: { not: { equals: null } } } } } }),
+  ]);
+
+  const seedRiskMap: Record<string, number> = {};
+  for (const g of seedRiskGroups) seedRiskMap[g.riskLevel] = g._count.id;
+
   await prisma.complianceStats.create({
     data: {
-      totalRecords: 12480, complianceScore: 86,
-      highRiskCount: 142, legalHoldCount: 318,
-      archiveCandidates: 1024, deleteCandidates: 287,
-      lowRiskCount: 8942, mediumRiskCount: 3114,
-      criticalRiskCount: 22, policyMismatchCount: 234,
-      missingMetadataCount: 156,
+      totalRecords: seedTotal,
+      complianceScore: seedTotal > 0 ? Math.round(((seedTotal - (seedRiskMap['High'] || 0) - (seedRiskMap['Critical'] || 0)) / seedTotal) * 100) : 100,
+      highRiskCount: (seedRiskMap['High'] || 0) + (seedRiskMap['Critical'] || 0),
+      legalHoldCount: seedLegalHold,
+      archiveCandidates: seedArchive,
+      deleteCandidates: seedDelete,
+      lowRiskCount: seedRiskMap['Low'] || 0,
+      mediumRiskCount: seedRiskMap['Medium'] || 0,
+      criticalRiskCount: seedRiskMap['Critical'] || 0,
+      policyMismatchCount: seedPolicyMismatch,
+      missingMetadataCount: seedMissingMeta,
     },
   });
 

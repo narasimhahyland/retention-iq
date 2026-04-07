@@ -8,7 +8,7 @@ recordsRouter.get('/', async (req: Request, res: Response) => {
   try {
     const {
       search, riskLevel, department, status, legalHold,
-      policyMismatch, sortBy, sortOrder, page = '1', limit = '25'
+      policyMismatch, sort, sortBy, sortOrder, page = '1', limit = '25'
     } = req.query;
 
     const where: any = {};
@@ -20,16 +20,42 @@ recordsRouter.get('/', async (req: Request, res: Response) => {
         { department: { contains: String(search), mode: 'insensitive' } },
       ];
     }
-    if (riskLevel) where.riskLevel = String(riskLevel);
+    if (riskLevel) {
+      const rl = String(riskLevel);
+      where.riskLevel = rl === 'High' ? { in: ['High', 'Critical'] } : rl;
+    }
     if (department) where.department = String(department);
-    if (status) where.status = String(status);
+
+    if (status) {
+      const s = String(status);
+      if (s === 'Missing Metadata') {
+        where.metadata = { equals: null };
+      } else if (s === 'Archive Eligible') {
+        where.status = 'Active';
+        where.lastAccessed = { lt: new Date(Date.now() - 365 * 2 * 24 * 60 * 60 * 1000) };
+      } else {
+        where.status = s;
+      }
+    }
     if (legalHold === 'true') where.legalHold = true;
 
-    const orderBy: any = {};
-    if (sortBy) {
-      orderBy[String(sortBy)] = sortOrder === 'asc' ? 'asc' : 'desc';
+    let orderBy: any = {};
+    const sortParam = sort ? String(sort) : sortBy ? String(sortBy) : null;
+    if (sortParam === 'highestRisk') {
+      orderBy = [
+        { riskLevel: 'desc' },
+        { updatedAt: 'desc' },
+      ];
+    } else if (sortParam === 'expiryDate') {
+      orderBy = { expiryDate: 'asc' };
+    } else if (sortParam === 'newest') {
+      orderBy = { createdDate: 'desc' };
+    } else if (sortParam === 'confidence') {
+      orderBy = { updatedAt: 'desc' };
+    } else if (sortParam) {
+      orderBy[sortParam] = sortOrder === 'asc' ? 'asc' : 'desc';
     } else {
-      orderBy.updatedAt = 'desc';
+      orderBy = { updatedAt: 'desc' };
     }
 
     const skip = (Number(page) - 1) * Number(limit);

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RetentionIQ - Intake Scan Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f4f6",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#79849a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface-tint": "#545f73",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "primary-fixed-dim": "#bcc7de",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-surface-variant": "#45464d",
+                        "on-background": "#191c1e",
+                        "secondary": "#505f76",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#bcc7de",
+                        "on-tertiary-fixed": "#271901",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "secondary-fixed": "#d3e4fe",
+                        "secondary-container": "#d0e1fb",
+                        "primary-container": "#111c2d",
+                        "surface-variant": "#e0e3e5",
+                        "outline-variant": "#c6c6cd",
+                        "surface-dim": "#d8dadc",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#54647a",
+                        "on-primary-fixed": "#111c2d",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "tertiary-container": "#271901",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "primary": "#000000",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-surface": "#191c1e",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "tertiary": "#000000",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#98805d",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "background": "#f7f9fb",
+                        "outline": "#76777d",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#d8e3fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar Anchor -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 flex flex-col p-4 space-y-2 z-50">
+<div class="mb-8 px-2">
+<h1 class="text-lg font-black text-slate-950">RetentionIQ</h1>
+<p class="text-xs text-slate-500">Enterprise Records</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-sm font-medium">Records Workbench</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">report_problem</span>
+<span class="text-sm font-medium">Exceptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">policy</span>
+<span class="text-sm font-medium">Policy Explorer</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="text-sm font-medium">AI Assistant</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-slate-200 text-slate-950 rounded-lg" href="#">
+<span class="material-symbols-outlined">document_scanner</span>
+<span class="text-sm font-medium">Intake Scan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-sm font-medium">History</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-slate-200 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-sm font-medium">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar Anchor -->
+<header class="flex justify-between items-center w-full px-8 h-16 sticky top-0 z-40 bg-white">
+<div class="flex items-center gap-4">
+<h2 class="text-xl font-bold tracking-tight text-slate-900">Intake Scan Results</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<button class="material-symbols-outlined text-slate-600 hover:bg-slate-100 p-2 rounded-full transition-colors">notifications</button>
+<button class="material-symbols-outlined text-slate-600 hover:bg-slate-100 p-2 rounded-full transition-colors">settings</button>
+<button class="material-symbols-outlined text-slate-600 hover:bg-slate-100 p-2 rounded-full transition-colors">help</button>
+</div>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="User profile" data-alt="professional headshot of a corporate executive in a neutral studio setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJjDKOoCLZA5GoZ2sNWOkvfcHQVSnMN4QczyouMapOTPxsLGOIWJn7KyLuXuO0T4G4R3oXebNAE_r5ZphIuhmCluVeXbmmBmaXrfo7AkZTcIytI8NKRsfEf8VMnx_wHi5RyN48sksnzU-jiewYdi0imLoIPL-rv76UXNEu3XNnqO4jdM5wOv38H2PHL7R_Yn7Yp9VcaVCF7BO3ZN6tzsi1uZhAREdm73zySV1_jXKyDaG-3ubgPqfS-ysc2a7_kvBT0pH6hHK6KD_8"/>
+</div>
+</div>
+</header>
+<div class="p-8 max-w-7xl mx-auto">
+<!-- Scan Progress Header -->
+<div class="mb-10 bg-primary-container p-8 rounded-xl relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex justify-between items-end mb-4">
+<div>
+<span class="text-on-primary-container text-xs font-semibold uppercase tracking-widest">Active Scan Process</span>
+<h3 class="text-white text-3xl font-bold mt-1">Batch #4829 Analysis</h3>
+</div>
+<div class="text-right">
+<span class="text-white text-2xl font-headline font-bold">94%</span>
+<p class="text-on-primary-container text-xs">Processing Metadata</p>
+</div>
+</div>
+<div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+<div class="bg-white h-full w-[94%] transition-all duration-1000"></div>
+</div>
+</div>
+<!-- Decorative element -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+</div>
+<!-- Bento Grid Layout for Summary & Scan List -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Summary KPI Cards -->
+<div class="col-span-12 md:col-span-4 space-y-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/20 shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 w-1 h-full bg-primary"></div>
+<p class="text-xs font-medium text-secondary uppercase tracking-wider mb-2">Total Files Scanned</p>
+<h4 class="text-4xl font-headline font-extrabold">128</h4>
+<div class="mt-4 flex items-center text-xs text-secondary">
+<span class="material-symbols-outlined text-sm mr-1">check_circle</span>
+<span>121 Successfully classified</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/20 shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 w-1 h-full bg-error"></div>
+<p class="text-xs font-medium text-secondary uppercase tracking-wider mb-2">Flagged Gaps</p>
+<h4 class="text-4xl font-headline font-extrabold text-error">7</h4>
+<div class="mt-4 flex items-center text-xs text-error">
+<span class="material-symbols-outlined text-sm mr-1">warning</span>
+<span>Requires manual metadata entry</span>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl border border-outline-variant/20 shadow-sm">
+<h5 class="text-sm font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                            AI Confidence Spread
+                        </h5>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="text-secondary">High Confidence (&gt;90%)</span>
+<span class="font-bold">112</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full">
+<div class="bg-slate-900 h-full w-[87%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="text-secondary">Low Confidence (&lt;40%)</span>
+<span class="font-bold">9</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full">
+<div class="bg-error h-full w-[7%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Newly Scanned Records Table-ish List -->
+<div class="col-span-12 md:col-span-8">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm overflow-hidden">
+<div class="p-6 flex justify-between items-center bg-surface-container-low">
+<h3 class="font-headline font-bold text-lg">Newly Scanned Records</h3>
+<div class="flex gap-2">
+<button class="px-4 py-2 text-xs font-semibold bg-white border border-outline-variant/40 rounded-md hover:bg-slate-50">Filter</button>
+<button class="px-4 py-2 text-xs font-semibold bg-slate-900 text-white rounded-md">Approve All High Confidence</button>
+</div>
+</div>
+<div class="divide-y divide-surface-container">
+<!-- Record Item 1 -->
+<div class="p-6 hover:bg-surface-container-low transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-4">
+<div class="h-10 w-10 bg-slate-100 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400">description</span>
+</div>
+<div>
+<h5 class="text-sm font-bold text-slate-900">FY24_Q3_Vendor_Service_Agreement.pdf</h5>
+<p class="text-xs text-slate-500">Uploaded 4 mins ago • 2.4 MB</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded uppercase">High Confidence</span>
+<span class="text-lg font-bold font-headline text-slate-900">98%</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-6 bg-surface p-4 rounded-lg border border-outline-variant/10">
+<div class="space-y-1">
+<p class="text-[10px] font-bold text-secondary uppercase tracking-tighter">Detected Record Type</p>
+<p class="text-sm font-medium">Legal Contract</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] font-bold text-secondary uppercase tracking-tighter">Suggested Policy</p>
+<p class="text-sm font-medium">POL-772 (7yr Ret.)</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] font-bold text-secondary uppercase tracking-tighter">Status</p>
+<div class="flex items-center gap-1 text-green-600">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm font-medium">No Gaps Found</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Record Item 2 - Flagged Gaps -->
+<div class="p-6 hover:bg-surface-container-low transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-4">
+<div class="h-10 w-10 bg-error-container/30 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-error">priority_high</span>
+</div>
+<div>
+<h5 class="text-sm font-bold text-slate-900">Project_Alpha_Internal_Memo_Final.docx</h5>
+<p class="text-xs text-slate-500">Uploaded 12 mins ago • 842 KB</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-yellow-100 text-yellow-700 text-[10px] font-bold rounded uppercase">Medium Confidence</span>
+<span class="text-lg font-bold font-headline text-slate-900">64%</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-6 bg-surface p-4 rounded-lg border border-outline-variant/10">
+<div class="space-y-1">
+<p class="text-[10px] font-bold text-secondary uppercase tracking-tighter">Detected Record Type</p>
+<p class="text-sm font-medium">Strategic Communications</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] font-bold text-secondary uppercase tracking-tighter">Suggested Policy</p>
+<p class="text-sm font-medium italic text-slate-400">Multiple Matches (POL-03, POL-09)</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] font-bold text-secondary uppercase tracking-tighter text-error">Flagged Metadata Gaps</p>
+<div class="flex items-center gap-1 text-error">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span class="text-sm font-bold">Effective Date Missing</span>
+</div>
+</div>
+</div>
+<div class="mt-4 flex justify-end">
+<button class="text-xs font-bold text-primary underline decoration-primary/30 underline-offset-4 flex items-center gap-1">
+                                        Resolve Metadata Gaps
+                                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Record Item 3 -->
+<div class="p-6 hover:bg-surface-container-low transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-4">
+<div class="h-10 w-10 bg-slate-100 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400">image</span>
+</div>
+<div>
+<h5 class="text-sm font-bold text-slate-900">Receipt_AMZ_29384.jpg</h5>
+<p class="text-xs text-slate-500">Uploaded 15 mins ago • 1.1 MB</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded uppercase">High Confidence</span>
+<span class="text-lg font-bold font-headline text-slate-900">99%</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-6 bg-surface p-4 rounded-lg border border-outline-variant/10">
+<div class="space-y-1">
+<p class="text-[10px] font-bold text-secondary uppercase tracking-tighter">Detected Record Type</p>
+<p class="text-sm font-medium">Expense Receipt</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] font-bold text-secondary uppercase tracking-tighter">Suggested Policy</p>
+<p class="text-sm font-medium">POL-FIN (Tax Compliance)</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] font-bold text-secondary uppercase tracking-tighter">Status</p>
+<div class="flex items-center gap-1 text-green-600">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm font-medium">Verified</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-6 bg-surface-container-low border-t border-surface-container flex justify-between items-center">
+<p class="text-xs text-secondary">Showing 3 of 128 records</p>
+<nav class="flex gap-2">
+<button class="h-8 w-8 flex items-center justify-center rounded-md border border-outline-variant/30 bg-white">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="h-8 w-8 flex items-center justify-center rounded-md bg-slate-900 text-white text-xs font-bold">1</button>
+<button class="h-8 w-8 flex items-center justify-center rounded-md border border-outline-variant/30 bg-white text-xs font-bold">2</button>
+<button class="h-8 w-8 flex items-center justify-center rounded-md border border-outline-variant/30 bg-white text-xs font-bold">3</button>
+<button class="h-8 w-8 flex items-center justify-center rounded-md border border-outline-variant/30 bg-white">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</nav>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB - Anchor rule: Suppress on detail/transactional, show on Home/Dash. 
+         Since this is a scan results screen (linear process), we'll use a focused floating action 
+         to finish the intake process. -->
+<button class="fixed bottom-8 right-8 h-14 w-14 bg-slate-900 text-white rounded-full shadow-xl flex items-center justify-center hover:scale-105 transition-transform active:scale-95 group">
+<span class="material-symbols-outlined">publish</span>
+<span class="absolute right-full mr-4 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg">Finalize Batch Commit</span>
+</button>
+</body></html>

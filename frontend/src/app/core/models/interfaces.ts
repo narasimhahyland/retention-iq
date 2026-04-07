@@ -99,16 +99,29 @@ export interface ComplianceStats {
 
 export interface DashboardData {
   stats: ComplianceStats;
+  riskDistribution: Array<{ level: string; count: number }>;
   departmentBreakdown: Array<{ department: string; _count: { id: number } }>;
   riskByDepartment: Array<{ department: string; riskLevel: string; _count: { id: number } }>;
   recentFlagged: RecordItem[];
   expiringRecords: Array<{ status: string; _count: { id: number } }>;
+  monthlyTrend: Array<{ month: string; count: number }>;
+  actionCounts: {
+    highRisk: number;
+    policyMismatches: number;
+    archiveCandidates: number;
+    holdConflicts: number;
+    missingMetadata: number;
+  };
 }
 
 export interface AiInsight {
   type: 'risk' | 'action' | 'alert';
   title: string;
   text: string;
+  severity: 'info' | 'warning' | 'critical';
+  actionLabel?: string;
+  actionRoute?: string;
+  actionParams?: Record<string, string>;
 }
 
 export interface ChatResponse {
