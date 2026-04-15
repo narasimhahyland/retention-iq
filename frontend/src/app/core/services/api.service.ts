@@ -38,6 +38,14 @@ export class ApiService {
     return this.http.post<any>(`${this.baseUrl}/records/bulk-action`, { recordIds, action });
   }
 
+  getAllRecordIds(params: Record<string, string> = {}): Observable<{ ids: string[]; total: number }> {
+    let httpParams = new HttpParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (value) httpParams = httpParams.set(key, value);
+    });
+    return this.http.get<{ ids: string[]; total: number }>(`${this.baseUrl}/records/ids`, { params: httpParams });
+  }
+
   createRecord(data: any): Observable<RecordItem> {
     return this.http.post<RecordItem>(`${this.baseUrl}/records`, data);
   }

@@ -29,7 +29,7 @@ import { ApiService } from '../../core/services/api.service';
             <span class="material-symbols-outlined">notifications</span>
             <span class="notif-dot"></span>
           </button>
-          <button class="icon-btn" (click)="router.navigate(['/ai-copilot'])">
+          <button class="icon-btn" (click)="router.navigate(['/ai-assistant'])">
             <span class="material-symbols-outlined">settings</span>
           </button>
         </div>

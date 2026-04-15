@@ -79,6 +79,43 @@ recordsRouter.get('/', async (req: Request, res: Response) => {
   }
 });
 
+recordsRouter.get('/ids', async (req: Request, res: Response) => {
+  try {
+    const { search, riskLevel, department, status, legalHold } = req.query;
+    const where: any = {};
+
+    if (search) {
+      where.OR = [
+        { name: { contains: String(search), mode: 'insensitive' } },
+        { recordType: { contains: String(search), mode: 'insensitive' } },
+        { department: { contains: String(search), mode: 'insensitive' } },
+      ];
+    }
+    if (riskLevel) {
+      const rl = String(riskLevel);
+      where.riskLevel = rl === 'High' ? { in: ['High', 'Critical'] } : rl;
+    }
+    if (department) where.department = String(department);
+    if (status) {
+      const s = String(status);
+      if (s === 'Missing Metadata') {
+        where.metadata = { equals: null };
+      } else if (s === 'Archive Eligible') {
+        where.status = 'Active';
+        where.lastAccessed = { lt: new Date(Date.now() - 365 * 2 * 24 * 60 * 60 * 1000) };
+      } else {
+        where.status = s;
+      }
+    }
+    if (legalHold === 'true') where.legalHold = true;
+
+    const records = await prisma.record.findMany({ where, select: { id: true } });
+    res.json({ ids: records.map(r => r.id), total: records.length });
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to fetch record IDs' });
+  }
+});
+
 recordsRouter.get('/:id', async (req: Request, res: Response) => {
   try {
     const record = await prisma.record.findUnique({

@@ -101,6 +101,14 @@ import { RecordItem } from '../../core/models/interfaces';
             <div class="rr-bulk__count">
               <div class="rr-bulk__badge">{{ selectedIds.size }}</div>
               <span class="rr-bulk__label">Records Selected</span>
+              @if (!allRecordsSelected && selectedIds.size === records.length && total > records.length) {
+                <button class="rr-bulk__select-all" (click)="selectAllRecords()">
+                  Select all {{ total }} records
+                </button>
+              }
+              @if (allRecordsSelected) {
+                <span class="rr-bulk__all-badge">All {{ total }} records selected</span>
+              }
             </div>
             <div class="rr-bulk__div"></div>
             <div class="rr-bulk__actions">
@@ -572,6 +580,35 @@ import { RecordItem } from '../../core/models/interfaces';
       }
     }
 
+    .rr-bulk__select-all {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px dashed rgba(255, 255, 255, 0.4);
+      color: #d0e1fb;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      padding: 4px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 8px;
+      transition: background 0.15s, border-color 0.15s;
+      &:hover {
+        background: rgba(255, 255, 255, 0.25);
+        border-color: rgba(255, 255, 255, 0.7);
+        color: #fff;
+      }
+    }
+
+    .rr-bulk__all-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #a8d4a0;
+      background: rgba(168, 212, 160, 0.15);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-left: 8px;
+    }
+
     .rr-bulk__close {
       background: none;
       border: none;
@@ -919,6 +956,7 @@ export class RetentionReviewComponent implements OnInit {
   searchTerm = '';
   sortOption = 'highestRisk';
   selectedIds = new Set<string>();
+  allRecordsSelected = false;
   selectedRecord: RecordItem | null = null;
   bulkReviewRecords: RecordItem[] | null = null;
   bulkReviewAction = '';
@@ -1004,13 +1042,9 @@ export class RetentionReviewComponent implements OnInit {
     });
   }
 
-  loadRecords(): void {
-    const params: Record<string, string> = {
-      page: String(this.currentPage),
-      limit: String(this.pageSize),
-    };
+  buildFilterParams(): Record<string, string> {
+    const params: Record<string, string> = {};
     if (this.searchTerm) params['search'] = this.searchTerm;
-    if (this.sortOption) params['sort'] = this.sortOption;
     if (this.activeFilters['highRisk']) params['riskLevel'] = 'High';
     if (this.activeFilters['legalHold']) params['legalHold'] = 'true';
     if (this.activeFilters['expiringSoon']) params['status'] = 'Expiring Soon';
@@ -1019,6 +1053,14 @@ export class RetentionReviewComponent implements OnInit {
     if (this.activeFilters['deleteEligible']) params['status'] = 'Delete Eligible';
     if (this.activeFilters['archiveEligible']) params['status'] = 'Archive Eligible';
     if (this.activeDepartment) params['department'] = this.activeDepartment;
+    return params;
+  }
+
+  loadRecords(): void {
+    const params = this.buildFilterParams();
+    params['page'] = String(this.currentPage);
+    params['limit'] = String(this.pageSize);
+    if (this.sortOption) params['sort'] = this.sortOption;
 
     this.api.getRecords(params).subscribe((data) => {
       this.records = data.records;
@@ -1193,20 +1235,34 @@ export class RetentionReviewComponent implements OnInit {
   toggleSelect(id: string): void {
     if (this.selectedIds.has(id)) this.selectedIds.delete(id);
     else this.selectedIds.add(id);
+    this.allRecordsSelected = false;
   }
 
   toggleAll(event: Event): void {
     const checked = (event.target as HTMLInputElement).checked;
-    if (checked) this.records.forEach((r) => this.selectedIds.add(r.id));
-    else this.selectedIds.clear();
+    if (checked) {
+      this.records.forEach((r) => this.selectedIds.add(r.id));
+    } else {
+      this.selectedIds.clear();
+      this.allRecordsSelected = false;
+    }
   }
 
   selectAllOnPage(): void {
     this.records.forEach((r) => this.selectedIds.add(r.id));
   }
 
+  selectAllRecords(): void {
+    const params = this.buildFilterParams();
+    this.api.getAllRecordIds(params).subscribe((data) => {
+      data.ids.forEach((id) => this.selectedIds.add(id));
+      this.allRecordsSelected = true;
+    });
+  }
+
   clearSelection(): void {
     this.selectedIds.clear();
+    this.allRecordsSelected = false;
   }
 
   openDrawer(record: RecordItem): void {
@@ -1215,7 +1271,15 @@ export class RetentionReviewComponent implements OnInit {
 
   bulkAction(action: string): void {
     const ids = Array.from(this.selectedIds);
-    this.bulkReviewRecords = this.records.filter(r => ids.includes(r.id));
+    const visibleSelected = this.records.filter(r => ids.includes(r.id));
+    if (ids.length > visibleSelected.length) {
+      const placeholders: RecordItem[] = ids
+        .filter(id => !visibleSelected.find(r => r.id === id))
+        .map(id => ({ id, name: '(record on another page)', recordType: '', department: '', riskLevel: 'Medium', status: '', legalHold: false } as RecordItem));
+      this.bulkReviewRecords = [...visibleSelected, ...placeholders];
+    } else {
+      this.bulkReviewRecords = visibleSelected;
+    }
     this.bulkReviewAction = action;
   }
 
@@ -1243,9 +1307,20 @@ export class RetentionReviewComponent implements OnInit {
   }
 
   exportSelection(): void {
-    const selected = this.records.filter((r) => this.selectedIds.has(r.id));
+    const allOnCurrentPage = Array.from(this.selectedIds).every(id => this.records.find(r => r.id === id));
+    if (allOnCurrentPage) {
+      this.downloadCsv(this.records.filter(r => this.selectedIds.has(r.id)), 'retention_selection.csv');
+    } else {
+      this.api.getRecords({ limit: '9999' }).subscribe((data) => {
+        const selected = data.records.filter(r => this.selectedIds.has(r.id));
+        this.downloadCsv(selected, 'retention_selection.csv');
+      });
+    }
+  }
+
+  private downloadCsv(records: RecordItem[], filename: string): void {
     const headers = ['Record Name', 'Type', 'Department', 'Policy', 'Expiry', 'Legal Hold', 'Risk', 'Confidence', 'Action'];
-    const rows = selected.map((r) => [
+    const rows = records.map((r) => [
       r.name, r.recordType, r.department, r.policy?.name || '',
       r.expiryDate || '', r.legalHold ? 'Yes' : 'No', r.riskLevel,
       r.recommendations?.[0]?.confidenceScore ?? '', r.recommendations?.[0]?.suggestedAction ?? '',
@@ -1255,7 +1330,7 @@ export class RetentionReviewComponent implements OnInit {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'retention_selection.csv';
+    a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
   }
